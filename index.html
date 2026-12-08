@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f43f5e">
+  <meta name="description" content="Elis Siti Kholisoh Mahasiswa Bisnis Digital dengan kemampuan mengolah data dan menganalisis laporan keuangan">
+  <meta property="og:title" content="CV Elis Siti Kholisoh">
+  <meta property="og:description" content="Mahasiswa Bisnis Digital yang fokus pada digital marketing & analisis data">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/foto-profil.jpg">
+  <title>CV Elis Siti Kholisoh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables */
+    :root {
+      --bg: #fff8f6;
+      --surface: #ffffff;
+      --surface-2: #fff1ed;
+      --text: #40251f;
+      --muted: #7b625b;
+      --primary: #ec3d62;
+      --primary-strong: #ca284d;
+      --accent: #a66b45;
+      --accent-soft: #f1d3b8;
+      --nav: rgba(255, 248, 246, 0.88);
+      --line: #ecd8d2;
+      --shadow: 0 18px 45px rgba(94, 48, 38, 0.12);
+      --font-body: "DM Sans", sans-serif;
+      --font-heading: "Fraunces", serif;
+      --radius: 22px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #241b19;
+      --surface: #302421;
+      --surface-2: #3b2a25;
+      --text: #fff7f3;
+      --muted: #d7beb5;
+      --primary: #ff6682;
+      --primary-strong: #ff8298;
+      --accent: #d8a17a;
+      --accent-soft: #594030;
+      --nav: rgba(36, 27, 25, 0.88);
+      --line: #51403a;
+      --shadow: 0 18px 45px rgba(0, 0, 0, 0.24);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-body); line-height: 1.65; transition: background .25s, color .25s; }
+    body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background-image: radial-gradient(circle at 12% 18%, rgba(236,61,98,.08) 0 4px, transparent 5px), radial-gradient(circle at 82% 72%, rgba(166,107,69,.08) 0 5px, transparent 6px); background-size: 72px 72px, 96px 96px; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    button, input, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    /* Navbar */
+    .nav { position: sticky; top: 0; z-index: 50; height: 72px; border-bottom: 1px solid var(--line); background: var(--nav); backdrop-filter: blur(14px); }
+    .nav-inner { width: min(1120px, calc(100% - 32px)); height: 100%; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; }
+    .brand { text-decoration: none; font-family: var(--font-heading); font-size: 1.25rem; }
+    .brand-dot { color: var(--primary); }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { text-decoration: none; font-size: .92rem; font-weight: 700; }
+    .nav-links a:hover { color: var(--primary); }
+    .theme-toggle { width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--text); cursor: pointer; display: grid; place-items: center; }
+
+    /* Shared */
+    .container { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+    section { padding: 76px 0; }
+    .section-heading { margin-bottom: 34px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--primary-strong); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 800; }
+    .eyebrow::before { content: ""; width: 28px; height: 3px; border-radius: 999px; background: var(--accent); }
+    h1, h2, h3 { margin: 0; line-height: 1.15; }
+    h1, h2 { font-family: var(--font-heading); }
+    h2 { font-size: clamp(2rem, 5vw, 3.25rem); }
+    h3 { font-size: 1.12rem; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Hero */
+    .hero { min-height: calc(100vh - 72px); display: flex; align-items: center; position: relative; overflow: hidden; padding: 52px 0; }
+    .hero-grid { display: grid; gap: 44px; align-items: center; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero-kicker { color: var(--accent); font-weight: 800; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(3.1rem, 13vw, 6.8rem); letter-spacing: -.055em; }
+    .hero h1 span { color: var(--primary); }
+    .typing-wrap { min-height: 3.3em; max-width: 650px; margin: 20px 0 28px; font-size: clamp(1.05rem, 3vw, 1.35rem); font-weight: 600; color: var(--muted); }
+    .cursor { display: inline-block; width: 2px; height: 1em; margin-left: 3px; background: var(--primary); animation: blink .8s steps(1) infinite; vertical-align: -2px; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 18px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-weight: 800; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: var(--surface); border-color: var(--line); }
+    .hero-art { display: grid; place-items: center; position: relative; }
+    .photo-wrap { width: min(330px, 78vw); aspect-ratio: 1; border-radius: 50%; position: relative; padding: 10px; background: linear-gradient(135deg, var(--accent-soft), var(--primary)); box-shadow: 0 24px 55px rgba(72, 43, 35, .22); }
+    .photo-wrap::before, .photo-wrap::after { content: ""; position: absolute; border-radius: 50%; z-index: -1; }
+    .photo-wrap::before { width: 72px; height: 72px; background: var(--accent-soft); right: -18px; top: 10px; }
+    .photo-wrap::after { width: 46px; height: 46px; background: var(--primary); left: -12px; bottom: 32px; }
+    .photo-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; object-position: 50% 42%; border: 7px solid var(--surface); }
+    .photo-fallback { display: none; width: 100%; height: 100%; border-radius: 50%; border: 7px solid var(--surface); background: var(--accent); color: white; place-items: center; font-family: var(--font-heading); font-size: 5rem; }
+
+    /* About */
+    .about-grid { display: grid; gap: 20px; }
+    .about-card, .education-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+    .about-card p { margin: 0; color: var(--muted); }
+    .education-list { display: grid; gap: 16px; }
+    .education-item { border-left: 3px solid var(--accent); padding-left: 16px; }
+    .education-item strong { display: block; }
+    .education-item span { color: var(--muted); }
+
+    /* Skills */
+    .skill-grid { display: grid; gap: 20px; }
+    .skill-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .skill-card h3 { margin-bottom: 18px; }
+    .skill-row { margin-bottom: 16px; }
+    .skill-row:last-child { margin-bottom: 0; }
+    .skill-meta { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 7px; font-size: .92rem; }
+    .progress { height: 9px; border-radius: 999px; overflow: hidden; background: var(--surface-2); }
+    .progress span { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--primary)); transition: width 1.1s ease; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { display: inline-flex; align-items: center; min-height: 34px; padding: 6px 11px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); font-size: .88rem; }
+
+    /* Projects */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .filter-btn { border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 999px; padding: 9px 14px; cursor: pointer; font-weight: 700; }
+    .filter-btn.active { background: var(--text); color: var(--bg); }
+    .project-grid { display: grid; gap: 20px; }
+    .project-card { min-height: 350px; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; transition: transform .25s, box-shadow .25s; }
+    .project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .project-visual { height: 145px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent-soft), var(--surface-2)); color: var(--primary-strong); font-family: var(--font-heading); font-size: 2.2rem; position: relative; overflow: hidden; }
+    .project-visual::after { content: ""; position: absolute; width: 110px; height: 110px; border: 18px solid rgba(255,255,255,.42); border-radius: 50%; right: -35px; bottom: -50px; }
+    .project-body { flex: 1; display: flex; flex-direction: column; padding: 22px; }
+    .project-body p { color: var(--muted); font-size: .94rem; }
+    .project-meta { margin-top: auto; padding-top: 14px; }
+    .project-meta small { display: block; color: var(--muted); margin-top: 5px; }
+    .project-link { margin-top: 16px; color: var(--primary-strong); font-weight: 800; text-decoration: none; }
+    .project-card.hidden { display: none; }
+
+    /* Experience */
+    .timeline { display: grid; gap: 16px; }
+    .timeline-item { position: relative; display: grid; gap: 16px; padding: 24px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+    .timeline-date { color: var(--accent); font-weight: 800; }
+    .timeline-item ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); }
+
+    /* Contact */
+    .contact-panel { display: grid; gap: 24px; padding: 28px; border-radius: 28px; background: var(--text); color: var(--bg); }
+    .contact-panel h2 { font-size: clamp(2rem, 7vw, 3.5rem); }
+    .contact-panel p { color: var(--muted); }
+    [data-theme="dark"] .contact-panel p { color: #d7beb5; }
+    .contact-links { display: grid; gap: 10px; }
+    .contact-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 16px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; text-decoration: none; word-break: break-word; }
+    .contact-link:hover { background: rgba(255,255,255,.08); }
+    .contact-form { display: grid; gap: 12px; }
+    .contact-form input, .contact-form textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); padding: 12px 14px; }
+    .contact-form textarea { min-height: 110px; resize: vertical; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--line); padding: 24px 0; text-align: center; color: var(--muted); font-size: .9rem; }
+
+    @media (min-width: 768px) {
+      .nav-links { gap: 26px; }
+      .hero-grid { grid-template-columns: 1.15fr .85fr; }
+      .photo-wrap { width: min(390px, 34vw); }
+      .about-grid { grid-template-columns: 1.35fr .65fr; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .skill-card:last-child { grid-column: 1 / -1; }
+      .project-grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline-item { grid-template-columns: 150px 1fr; }
+      .contact-panel { grid-template-columns: 1fr 1fr; align-items: center; padding: 42px; }
+    }
+
+    @media (min-width: 1280px) {
+      section { padding: 92px 0; }
+      .container, .nav-inner { width: min(1120px, calc(100% - 64px)); }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links a:not(.brand):nth-of-type(-n+5) { display: none; }
+      .nav-links { gap: 8px; }
+      .nav { height: 64px; }
+      .hero { min-height: auto; }
+      .hero h1 { font-size: clamp(2.8rem, 16vw, 4.5rem); }
+      .hero-grid { gap: 38px; }
+      .hero-actions .btn { flex: 1 1 180px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="nav" aria-label="Navigasi utama">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" aria-label="Kembali ke bagian atas">Elis<span class="brand-dot">.</span></a>
+      <div class="nav-links">
+        <a href="#tentang">Tentang</a>
+        <a href="#skill">Skill</a>
+        <a href="#proyek">Proyek</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#kontak">Kontak</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ganti tema gelap atau terang" title="Ganti tema">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="hero-kicker">Halo, saya</div>
+          <h1><span>Elis</span> Siti.</h1>
+          <div class="typing-wrap"><span id="typingText"></span><span class="cursor" aria-hidden="true"></span></div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="cv.pdf" download>Unduh CV ↓</a>
+            <a class="btn btn-secondary" href="#proyek">Lihat karya</a>
+          </div>
+        </div>
+        <div class="hero-art reveal">
+          <div class="photo-wrap" id="photoWrap">
+            <img id="profilePhoto" src="assets/foto-profil.jpg" alt="Foto Elis Siti Kholisoh">
+            <div class="photo-fallback" id="photoFallback" role="img" aria-label="Inisial Elis Siti Kholisoh">EK</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="tentang">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Tentang saya</span>
+          <h2>Belajar, berkarya, dan tumbuh.</h2>
+        </div>
+        <div class="about-grid">
+          <article class="about-card reveal">
+            <p>Saya Elis, saya merupakan mahasiswa Program Studi Bisnis Digital semester 3 di Universitas Kuningan. Saya juga aktif sebagai sekretaris di Himpunan dan menjadi anggota paduan suara mahasiswa, selain itu saya juga kerap mengisi waktu luang dengan menulis berbagai letter fiksi di berbagai platform seperti Medium dan Substack, salah satu karya tulis saya di Wattpad sudah mencapai 29 ribu pembaca. Di tahun 2025 saya sempat magang di PT Vinrell Persada Indonesia sebagai Manajer Operasional. Saya pribadi yang menyukai hal-hal baru dan mau mencoba berbagai hal baru.</p>
+          </article>
+          <aside class="education-card reveal" aria-label="Pendidikan">
+            <h3>Pendidikan</h3>
+            <div class="education-list" style="margin-top:16px">
+              <div class="education-item">
+                <strong>Universitas Kuningan</strong>
+                <span>Bisnis Digital · 2025–2029<br>IPK 3.96 · Sekretaris Himpunan</span>
+              </div>
+              <div class="education-item">
+                <strong>SMAN 2 Kuningan</strong>
+                <span>Jurusan MIPA</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skill">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Kemampuan</span>
+          <h2>Apa yang saya kuasai.</h2>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card reveal">
+            <h3>Hard Skill</h3>
+            <div class="skill-row"><div class="skill-meta"><span>Mengedit video</span><span>Menengah</span></div><div class="progress"><span data-width="65%"></span></div></div>
+            <div class="skill-row"><div class="skill-meta"><span>Menganalisis laporan keuangan</span><span>Menengah</span></div><div class="progress"><span data-width="65%"></span></div></div>
+            <div class="skill-row"><div class="skill-meta"><span>Coding</span><span>Menengah</span></div><div class="progress"><span data-width="65%"></span></div></div>
+            <div class="skill-row"><div class="skill-meta"><span>Membuat karya fiksi</span><span>Menengah</span></div><div class="progress"><span data-width="65%"></span></div></div>
+            <div class="skill-row"><div class="skill-meta"><span>Bernyanyi</span><span>Menengah</span></div><div class="progress"><span data-width="65%"></span></div></div>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>Tools & Teknologi</h3>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Microsoft Word</span><span class="tag">Excel</span><span class="tag">Canva</span><span class="tag">CapCut</span><span class="tag">Alight Motion</span><span class="tag">Visual Studio Code</span><span class="tag">Substack</span></div>
+            <h3 style="margin-top:24px">Soft Skill</h3>
+            <div class="tags"><span class="tag">Problem Solving</span></div>
+          </article>
+
+          <article class="skill-card reveal">
+            <h3>Bahasa</h3>
+            <div class="skill-row"><div class="skill-meta"><span>Bahasa Indonesia</span><span>Aktif</span></div><div class="progress"><span data-width="90%"></span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="proyek">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Proyek & karya</span>
+          <h2>Aktivitas yang bermakna.</h2>
+        </div>
+        <div class="filters reveal" aria-label="Filter proyek">
+          <button class="filter-btn active" type="button" data-filter="semua">Semua</button>
+          <button class="filter-btn" type="button" data-filter="kegiatan">Kegiatan</button>
+          <button class="filter-btn" type="button" data-filter="digital">Digital</button>
+        </div>
+        <div class="project-grid">
+          <article class="project-card reveal" data-category="kegiatan">
+            <div class="project-visual" aria-hidden="true">DC</div>
+            <div class="project-body">
+              <h3>Dadakan Cup</h3>
+              <p>Dadakan Cup merupakan kompetisi futsal yang mempertemukan berbagai generasi SMAN 2 Kuningan. Diselenggarakan rutin di tengah suasana libur Lebaran sebagai simbol ikatan yang tak putus, di mana keringat di lapangan berpadu dengan hangatnya rasa kekeluargaan.</p>
+              <div class="project-meta"><strong>Peran:</strong> Anggota Sponsorship<small>Canva · Instagram · WhatsApp · Email</small><small>Dampak: Memperkuat rasa kekeluargaan antaralumni</small></div>
+              <a class="project-link" href="https://www.instagram.com/dadakancup" target="_blank" rel="noopener noreferrer">Lihat kegiatan Instagram →</a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="digital">
+            <div class="project-visual" aria-hidden="true">123</div>
+            <div class="project-body">
+              <h3>Kalkulator Sederhana</h3>
+              <p>Proyek membuat kalkulator dengan antarmuka sederhana yang dapat menghitung operasi secara benar dan tepat. Dibangun sebagai latihan implementasi logika dan antarmuka aplikasi.</p>
+              <div class="project-meta"><strong>Peran:</strong> Pembuat<small>Visual Studio Code · GitHub</small><small>Hasil: Menyediakan kalkulator sederhana</small></div>
+              <a class="project-link" href="https://github.com/ElisSiti27/Elis-Smart-Kalkulator" target="_blank" rel="noopener noreferrer">Lihat repositori GitHub →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="pengalaman">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Pengalaman</span>
+          <h2>Peran dan kontribusi.</h2>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2025–2026</div>
+            <div><h3>Sekretaris — Himpunan Mahasiswa Bisnis Digital</h3><ul><li>Bertanggung jawab dalam pengurusan surat</li><li>Bertanggung jawab dalam pengajuan proposal kegiatan</li><li>Bertanggung jawab dalam penyimpanan surat</li></ul></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2026–2027</div>
+            <div><h3>Anggota Sponsorship — Dadakan Cup</h3><ul><li>Mencari sponsor untuk kegiatan</li><li>Merekap data dan kontribusi sponsor</li></ul></div>
+          </article>
+          <article class="timeline-item reveal">
+            <div class="timeline-date">2025</div>
+            <div><h3>Manajer Operasional — PT Vinrell Persada Indonesia</h3><ul><li>Menjalankan peran operasional selama periode magang</li></ul></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="kontak">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div>
+            <span class="eyebrow">Mari terhubung</span>
+            <h2>Ayo berbincang.</h2>
+            <p>Saya terbuka untuk diskusi, kolaborasi, atau kesempatan belajar baru.</p>
+            <div class="contact-links">
+              <a class="contact-link" href="mailto:elissitikholisoh276@gmail.com"><span>Email</span><span>↗</span></a>
+              <a class="contact-link" href="https://wa.me/628997278240" target="_blank" rel="noopener noreferrer"><span>WhatsApp</span><span>↗</span></a>
+              <a class="contact-link" href="https://www.instagram.com/eliskhaliz" target="_blank" rel="noopener noreferrer"><span>Instagram</span><span>↗</span></a>
+              <a class="contact-link" href="https://github.com/ElisSiti27" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>↗</span></a>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <label>Nama<input name="name" type="text" autocomplete="name" required></label>
+            <label>Pesan<textarea name="message" required></textarea></label>
+            <button class="btn btn-primary" type="submit">Kirim lewat Email</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year"></span> Elis Siti Kholisoh · Kuningan, Jawa Barat</div>
+  </footer>
+
+  <script>
+    // Theme
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const savedTheme = localStorage.getItem('elis-theme');
+    if (savedTheme) root.dataset.theme = savedTheme;
+    function updateThemeIcon() { themeIcon.textContent = root.dataset.theme === 'dark' ? '☀' : '☾'; }
+    updateThemeIcon();
+    themeToggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('elis-theme', next);
+      updateThemeIcon();
+    });
+
+    // Typing effect
+    const typingText = document.getElementById('typingText');
+    const headline = 'Mahasiswa Bisnis Digital yang fokus pada digital marketing & analisis data';
+    let charIndex = 0;
+    function typeHeadline() {
+      if (charIndex <= headline.length) {
+        typingText.textContent = headline.slice(0, charIndex++);
+        setTimeout(typeHeadline, 38);
+      }
+    }
+    typeHeadline();
+
+    // Profile fallback
+    const profilePhoto = document.getElementById('profilePhoto');
+    const photoFallback = document.getElementById('photoFallback');
+    profilePhoto.addEventListener('error', () => {
+      profilePhoto.style.display = 'none';
+      photoFallback.style.display = 'grid';
+    });
+
+    // Scroll reveal and progress bars
+    const revealItems = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          entry.target.querySelectorAll('[data-width]').forEach(bar => { bar.style.width = bar.dataset.width; });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(item => observer.observe(item));
+
+    // Project filters
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.project-card');
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach(item => item.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        cards.forEach(card => {
+          card.classList.toggle('hidden', filter !== 'semua' && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    // Mailto contact form
+    document.getElementById('contactForm').addEventListener('submit', event => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const name = form.get('name');
+      const message = form.get('message');
+      const subject = encodeURIComponent('Pesan dari ' + name);
+      const body = encodeURIComponent(message);
+      window.location.href = 'mailto:elissitikholisoh276@gmail.com?subject=' + subject + '&body=' + body;
+    });
+  </script>
+</body>
+</html>
